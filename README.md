@@ -1,4 +1,4 @@
-# 🏗️ Construtec (ObraIntel) – Construindo com Inteligência
+# 🏗️ Construtec (Obra MRL) – Construindo com Inteligência
 
 Aplicativo web voltado para apoiar a **gestão inteligente de obras**, utilizando conceitos de **Inteligência Artificial** para otimizar o planejamento, monitoramento, segurança, gestão de materiais e geração de relatórios.
 
@@ -6,7 +6,7 @@ Aplicativo web voltado para apoiar a **gestão inteligente de obras**, utilizand
 
 ## 📋 Descrição
 
-O **Construtec (ObraIntel)** oferece uma solução prática e acessível para construtoras, engenheiros e mestres de obras, permitindo maior controle sobre cada etapa do projeto.  
+O **Construtec (Obra MRL)** oferece uma solução prática e acessível para construtoras, engenheiros e mestres de obras, permitindo maior controle sobre cada etapa do projeto.  
 A plataforma foi desenvolvida em **HTML + TailwindCSS + JavaScript** (sem frameworks pesados), totalmente responsiva, e pode ser executada localmente em navegadores modernos.
 
 Principais funções:

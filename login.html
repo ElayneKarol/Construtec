@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Login - Construtec</title>
+  <title>Login - Obra MRL</title>
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
 </head>
-<body class="bg-gray-100 min-h-screen flex items-center justify-center">
-  <div class="bg-white rounded-lg shadow-lg w-full max-w-5xl flex overflow-hidden">
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+  <div class="bg-white rounded-lg shadow-lg w-full max-w-5xl flex flex-col md:flex-row overflow-hidden">
     
     <!-- Imagem lado esquerdo -->
-    <div class="w-1/2 bg-green-100 flex items-center justify-center p-8">
-      <img src="assets/img/ObraIntel.png" alt="ObraIntel App" class="max-h-96">
+    <div class="w-full md:w-1/2 bg-green-100 flex items-center justify-center p-8">
+      <img src="assets/img/ObraMRL.png" alt="Obra MRL App" class="max-h-96">
     </div>
 
     <!-- Formulário lado direito -->
-    <div class="w-1/2 bg-white p-10">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">Login</h2>
+    <div class="w-full md:w-1/2 bg-white p-8 md:p-10">
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">Login - Obra MRL</h2>
       <p class="text-gray-600 mb-6">Digite seus dados de acesso no campo abaixo</p>
       <form onsubmit="logar(event)" class="space-y-4">
         <div>
@@ -41,6 +41,12 @@
   <script>
     function logar(event) {
       event.preventDefault();
+      // Limpa o registro de pop-ups vistos para exibir uma vez a cada novo login
+      Object.keys(localStorage).forEach(function (chave) {
+        if (chave.startsWith("popup_visto_")) {
+          localStorage.removeItem(chave);
+        }
+      });
       // Simples verificação simulada
       localStorage.setItem("logado", "true");
       window.location.href = "index.html";

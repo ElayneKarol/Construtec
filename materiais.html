@@ -3,12 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gestão de Materiais e Custos - ObraIntel</title>
+  <title>Gestão de Materiais e Custos - Obra MRL</title>
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 </head>
 <body class="bg-gray-100 min-h-screen">
-  <header class="bg-yellow-600 p-4 text-white text-center text-2xl font-semibold">
-    Gestão de Materiais e Custos
+  <header class="bg-yellow-600 p-4 text-white shadow flex justify-between items-center px-4 sm:px-6">
+    <div class="flex-1"></div>
+    <div class="text-center flex-1 text-lg sm:text-2xl font-semibold">
+      Gestão de Materiais e Custos
+    </div>
+    <div class="flex-1 text-right flex justify-end items-center space-x-2">
+      <button onclick="abrirDescricao()" aria-label="Sobre esta página" title="Sobre esta página" class="bg-yellow-500 text-white w-8 h-8 rounded-full hover:bg-yellow-400 text-sm font-bold flex items-center justify-center">?</button>
+      <a href="index.html" class="bg-white text-yellow-700 px-3 sm:px-4 py-2 rounded hover:bg-gray-100 text-sm font-semibold transition">Voltar</a>
+    </div>
   </header>
 
   <main class="max-w-3xl mx-auto mt-10 bg-white p-8 rounded-xl shadow-md">
@@ -45,7 +52,39 @@
     </div>
   </main>
 
+  <!-- Pop-up de descrição da página -->
+  <div id="modalDescricao" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black bg-opacity-50 p-4" onclick="if(event.target === this) fecharDescricao()">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 relative">
+      <button onclick="fecharDescricao()" aria-label="Fechar" class="absolute top-3 right-3 text-gray-400 hover:text-gray-700 text-2xl leading-none p-2">
+        &times;
+      </button>
+      <h3 class="text-lg font-bold text-yellow-600 pr-8 mb-3">📦 Gestão de Materiais e Custos</h3>
+      <p class="text-sm text-gray-700 mb-2"><strong>Para que serve:</strong> Prever despesas com insumos e evitar atrasos ou falta de material.</p>
+      <p class="text-sm text-gray-700 mb-5"><strong>Como funciona:</strong> Informe o material, quantidade e data de uso, depois toque em <em>Gerar Previsão</em>.</p>
+      <button onclick="fecharDescricao()" class="w-full bg-yellow-600 text-white py-3 rounded-xl font-semibold hover:bg-yellow-700 transition">
+        Entendi
+      </button>
+    </div>
+  </div>
+
   <script>
+    const CHAVE_POPUP = 'popup_visto_materiais';
+
+    function fecharDescricao() {
+      document.getElementById('modalDescricao').classList.add('hidden');
+      localStorage.setItem(CHAVE_POPUP, 'true');
+    }
+    function abrirDescricao() {
+      document.getElementById('modalDescricao').classList.remove('hidden');
+    }
+    if (!localStorage.getItem(CHAVE_POPUP)) {
+      abrirDescricao();
+      localStorage.setItem(CHAVE_POPUP, 'true');
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') fecharDescricao();
+    });
+
     const formMateriais = document.getElementById('formMateriais');
     const resultado = document.getElementById('resultadoMateriais');
 

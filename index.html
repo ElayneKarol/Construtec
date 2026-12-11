@@ -3,23 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ObraIntel - Início</title>
+  <title>Obra MRL - Início</title>
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 </head>
 <body class="bg-gray-50 min-h-screen text-gray-800">
   <header class="bg-green-700 text-white p-6 shadow flex justify-between items-center">
   <div>
-    <h1 class="text-3xl font-bold">ObraIntel</h1>
+    <h1 class="text-3xl font-bold">Obra MRL</h1>
     <p class="text-sm mt-1">Inteligência Artificial aplicada à Construção Civil</p>
   </div>
-  <button onclick="logout()" class="bg-white text-green-700 px-4 py-1 rounded hover:bg-gray-100 text-sm">
-    Sair
-  </button>
+  <div class="flex items-center space-x-2">
+    <button onclick="abrirDescricao()" aria-label="Sobre esta página" title="Sobre esta página" class="bg-green-600 text-white w-8 h-8 rounded-full hover:bg-green-500 text-sm font-bold flex items-center justify-center">
+      ?
+    </button>
+    <button onclick="logout()" class="bg-white text-green-700 px-4 py-1 rounded hover:bg-gray-100 text-sm">
+      Sair
+    </button>
+  </div>
 </header>
 
   <main class="max-w-5xl mx-auto py-10 px-6">
     <section class="text-center mb-10">
-      <h2 class="text-2xl font-semibold">Bem-vindo ao ObraIntel</h2>
+      <h2 class="text-2xl font-semibold">Bem-vindo ao Obra MRL</h2>
       <p class="mt-2 text-gray-700">Nosso aplicativo usa inteligência artificial para facilitar o planejamento, monitoramento e execução de obras civis.</p>
     </section>
 
@@ -61,18 +66,56 @@
   </main>
 
   <footer class="bg-gray-200 text-center py-4 mt-10 text-sm text-gray-600">
-    &copy; 2025 ObraIntel. Todos os direitos reservados.
+    &copy; 2025 Obra MRL. Todos os direitos reservados.
   </footer>
+
+  <!-- Pop-up de descrição da página -->
+  <div id="modalDescricao" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black bg-opacity-50 p-4" onclick="if(event.target === this) fecharDescricao()">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 relative">
+      <button onclick="fecharDescricao()" aria-label="Fechar" class="absolute top-3 right-3 text-gray-400 hover:text-gray-700 text-2xl leading-none p-2">
+        &times;
+      </button>
+      <h3 class="text-lg font-bold text-green-700 pr-8 mb-3">🏗️ Painel Principal</h3>
+      <p class="text-sm text-gray-700 mb-2"><strong>Para que serve:</strong> Reúne em um só lugar todos os módulos de gestão da obra.</p>
+      <p class="text-sm text-gray-700 mb-5"><strong>Como funciona:</strong> Toque em qualquer cartão da tela para abrir a ferramenta desejada.</p>
+      <button onclick="fecharDescricao()" class="w-full bg-green-700 text-white py-3 rounded-xl font-semibold hover:bg-green-800 transition">
+        Entendi
+      </button>
+    </div>
+  </div>
 </body>
 <script>
-  // Redireciona para login se não estiver logado
+  const CHAVE_POPUP = "popup_visto_index";
+
+  function fecharDescricao() {
+    document.getElementById("modalDescricao").classList.add("hidden");
+    localStorage.setItem(CHAVE_POPUP, "true");
+  }
+
+  function abrirDescricao() {
+    document.getElementById("modalDescricao").classList.remove("hidden");
+  }
+
+  // Redireciona para login se não estiver logado; caso contrário exibe o pop-up uma vez por login
   if (localStorage.getItem("logado") !== "true") {
     window.location.href = "login.html";
+  } else if (!localStorage.getItem(CHAVE_POPUP)) {
+    abrirDescricao();
+    localStorage.setItem(CHAVE_POPUP, "true");
   }
 
   function logout() {
     localStorage.removeItem("logado");
+    Object.keys(localStorage).forEach(function (chave) {
+      if (chave.startsWith("popup_visto_")) {
+        localStorage.removeItem(chave);
+      }
+    });
     window.location.href = "login.html";
   }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") fecharDescricao();
+  });
 </script>
 </html>
